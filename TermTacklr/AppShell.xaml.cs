@@ -1,10 +1,13 @@
-﻿namespace TermTacklr
+﻿using TermTacklr.Views;
+
+namespace TermTacklr;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        Routing.RegisterRoute("Term", typeof(TermPage));
     }
 }

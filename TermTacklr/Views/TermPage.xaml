@@ -1,0 +1,34 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermTacklr.Views.TermPage"
+             Title="Add/Edit Term">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Academic Term"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Label Text="Term Title" />
+            <Entry x:Name="TermTitleEntry"
+                   Placeholder="Example: Term 1, Spring Term" />
+
+            <Label Text="Start Date" />
+            <DatePicker x:Name="StartDatePicker" />
+
+            <Label Text="End Date" />
+            <DatePicker x:Name="EndDatePicker" />
+
+            <Button Text="Save"
+                    Clicked="SaveButton_Clicked" />
+
+            <Button Text="Delete"
+                    Clicked="DeleteButton_Clicked" />
+
+            <Button Text="Cancel"
+                    Clicked="CancelButton_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
