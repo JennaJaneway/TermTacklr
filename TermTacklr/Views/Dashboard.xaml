@@ -21,8 +21,24 @@
             <CollectionView x:Name="TermsCollectionView">
                 <CollectionView.EmptyView>
                     <Label Text="No terms have been added yet."
-                           HorizontalOptions="Center" />
+               HorizontalOptions="Center" />
                 </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="0,5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding TermTitle}"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                                <Label Text="{Binding StartDate, StringFormat='Start: {0:MM/dd/yyyy}'}" />
+
+                                <Label Text="{Binding EndDate, StringFormat='End: {0:MM/dd/yyyy}'}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
             </CollectionView>
 
         </VerticalStackLayout>

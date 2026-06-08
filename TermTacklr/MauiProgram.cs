@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using TermTacklr.Data;
+using TermTacklr.Views;
 
 namespace TermTacklr
 {
@@ -7,6 +9,7 @@ namespace TermTacklr
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
@@ -15,8 +18,16 @@ namespace TermTacklr
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            string dbPath = Path.Combine(FileSystem.AppDataDirectory, "termtacklr.db3");
+
+            builder.Services.AddSingleton(new DatabaseService(dbPath));
+
+            builder.Services.AddTransient<TermPage>();
+
+            builder.Services.AddSingleton<Dashboard>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
