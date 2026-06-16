@@ -26,6 +26,8 @@ namespace TermTacklr
 
             builder.Services.AddSingleton<Dashboard>();
 
+            builder.Services.AddTransient<CoursePage>();
+
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

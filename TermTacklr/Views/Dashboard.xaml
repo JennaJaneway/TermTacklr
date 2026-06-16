@@ -3,44 +3,39 @@
              x:Class="TermTacklr.Views.Dashboard"
              Title="Dashboard">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+    <Grid Padding="20">
 
-            <Label Text="TermTacklr"
+        <ScrollView>
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="TermTacklr"
                    FontSize="28"
                    FontAttributes="Bold"
                    HorizontalOptions="Center" />
 
-            <Button Text="+ Add Term"
-                    Clicked="AddTermButton_Clicked" />
-
-            <Label Text="Academic Terms"
+                <Label Text="Academic Terms"
                    FontSize="20"
                    FontAttributes="Bold" />
 
-            <CollectionView x:Name="TermsCollectionView">
-                <CollectionView.EmptyView>
-                    <Label Text="No terms have been added yet."
-               HorizontalOptions="Center" />
-                </CollectionView.EmptyView>
+                <VerticalStackLayout x:Name="DashboardStackLayout"
+                                 Spacing="10" />
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Frame Padding="10" Margin="0,5">
-                            <VerticalStackLayout>
-                                <Label Text="{Binding TermTitle}"
-                           FontSize="18"
-                           FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </ScrollView>
 
-                                <Label Text="{Binding StartDate, StringFormat='Start: {0:MM/dd/yyyy}'}" />
+        <Button Text="+"
+        FontSize="28"
+        WidthRequest="60"
+        HeightRequest="60"
+        CornerRadius="30"
+        BackgroundColor="White"
+        TextColor="Black"
+        BorderColor="Black"
+        BorderWidth="2"
+        HorizontalOptions="End"
+        VerticalOptions="End"
+        Clicked="AddButton_Clicked" />
 
-                                <Label Text="{Binding EndDate, StringFormat='End: {0:MM/dd/yyyy}'}" />
-                            </VerticalStackLayout>
-                        </Frame>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+    </Grid>
 
-        </VerticalStackLayout>
-    </ScrollView>
 </ContentPage>

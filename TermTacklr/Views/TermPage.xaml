@@ -20,11 +20,14 @@
             <Label Text="End Date" />
             <DatePicker x:Name="EndDatePicker" />
 
-            <Button Text="Save" Clicked="SaveButton_Clicked" />
+            <Button Text="Save"
+                Clicked="SaveButton_Clicked" />
 
-            <Button Text="Delete" Clicked="DeleteButton_Clicked" />
+            <Button Text="Delete"
+                Clicked="DeleteButton_Clicked" />
 
-            <Button Text="Cancel" Clicked="CancelButton_Clicked" />
+            <Button Text="Cancel"
+                Clicked="CancelButton_Clicked" />
 
         </VerticalStackLayout>
     </ScrollView>
