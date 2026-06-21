@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace TermTacklr.Models
 {
-    internal class Assessment
+    public class Assessment
     {
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
@@ -17,6 +17,8 @@ namespace TermTacklr.Models
         public string AssessmentName { get; set; } = string.Empty;
 
         public string AssessmentType { get; set; } = string.Empty;
+
+        public string Notes { get; set; }
 
         public DateTime StartDate { get; set; }
 

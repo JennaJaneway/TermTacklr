@@ -28,6 +28,8 @@ namespace TermTacklr
 
             builder.Services.AddTransient<CoursePage>();
 
+            builder.Services.AddTransient<AssessmentPage>();
+
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

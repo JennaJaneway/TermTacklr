@@ -8,10 +8,11 @@
         <ScrollView>
             <VerticalStackLayout Spacing="15">
 
-                <Label Text="TermTacklr"
-                   FontSize="28"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center" />
+                <Image
+                Source="logo.png"
+                HeightRequest="90"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
 
                 <Label Text="Academic Terms"
                    FontSize="20"

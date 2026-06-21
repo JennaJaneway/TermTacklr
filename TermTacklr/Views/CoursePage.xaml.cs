@@ -91,7 +91,47 @@ public partial class CoursePage : ContentPage
             return;
         }
 
+        if (string.IsNullOrWhiteSpace(InstructorNameEntry.Text))
+        {
+            await DisplayAlert("Missing Information", "Please enter the instructor name.", "OK");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(InstructorPhoneEntry.Text))
+        {
+            await DisplayAlert("Missing Information", "Please enter the instructor phone number.", "OK");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(InstructorEmailEntry.Text))
+        {
+            await DisplayAlert("Missing Information", "Please enter the instructor email.", "OK");
+            return;
+        }
+
+        if (!InstructorEmailEntry.Text.Contains("@") || !InstructorEmailEntry.Text.Contains("."))
+        {
+            await DisplayAlert("Invalid Email", "Please enter a valid instructor email address.", "OK");
+            return;
+        }
+
         Term selectedTerm = (Term)TermPicker.SelectedItem;
+
+        // Only enforce the limit when creating a NEW course
+        if (_courseId == 0)
+        {
+            var existingCourses = await _databaseService.GetCoursesByTermAsync(selectedTerm.Id);
+
+            if (existingCourses.Count >= 6)
+            {
+                await DisplayAlert(
+                    "Course Limit Reached",
+                    "A term may contain a maximum of six courses.",
+                    "OK");
+
+                return;
+            }
+        }
 
         Course course = new Course
         {

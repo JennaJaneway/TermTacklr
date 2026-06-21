@@ -12,6 +12,7 @@ namespace TermTacklr.Data
             _database = new SQLiteAsyncConnection(dbPath);
             _database.CreateTableAsync<Term>().Wait();
             _database.CreateTableAsync<Course>().Wait();
+            _database.CreateTableAsync<Assessment>().Wait();
         }
 
         public Task<Course> GetCourseAsync(int id)
@@ -36,6 +37,13 @@ namespace TermTacklr.Data
             return _database.InsertAsync(term);
         }
 
+        public Task<Term> GetTermAsync(int id)
+        {
+            return _database.Table<Term>()
+                .Where(t => t.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
         public Task<int> DeleteTermAsync(Term term)
         {
             return _database.DeleteAsync(term);
@@ -43,7 +51,9 @@ namespace TermTacklr.Data
 
         public Task<List<Course>> GetCoursesAsync()
         {
-            return _database.Table<Course>().ToListAsync();
+            return _database.Table<Course>()
+                .OrderBy(c => c.CourseTitle)
+                .ToListAsync();
         }
 
         public Task<List<Course>> GetCoursesByTermAsync(int termId)
@@ -67,5 +77,36 @@ namespace TermTacklr.Data
         {
             return _database.DeleteAsync(course);
         }
+
+        public Task<List<Assessment>> GetAssessmentsByCourseAsync(int courseId)
+        {
+            return _database.Table<Assessment>()
+                .Where(a => a.CourseId == courseId)
+                .ToListAsync();
+        }
+
+        public Task<Assessment> GetAssessmentAsync(int id)
+        {
+            return _database.Table<Assessment>()
+                .Where(a => a.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
+        public Task<int> SaveAssessmentAsync(Assessment assessment)
+        {
+            if (assessment.Id != 0)
+            {
+                return _database.UpdateAsync(assessment);
+            }
+
+            return _database.InsertAsync(assessment);
+        }
+
+        public Task<int> DeleteAssessmentAsync(Assessment assessment)
+        {
+            return _database.DeleteAsync(assessment);
+        }
+
     }
+
 }

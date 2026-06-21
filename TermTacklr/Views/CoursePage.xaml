@@ -6,6 +6,12 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
 
+            <Image
+                Source="logo.png"
+                HeightRequest="90"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
             <Label Text="Course"
                FontSize="24"
                FontAttributes="Bold" />
@@ -71,12 +77,12 @@
             <Label Text="Notes" />
             <Editor x:Name="NotesEditor"
                 AutoSize="TextChanges"
-                Placeholder="Enter notes here" />
+                Placeholder="Tackl notes here" />
 
             <HorizontalStackLayout Spacing="15"
-                       HorizontalOptions="End">
+                       HorizontalOptions="Center">
 
-                <Button Text="Cancel"
+                <Button Text="[Cancel]"
         HorizontalOptions="Center"
         BackgroundColor="Transparent"
         TextColor="Black"

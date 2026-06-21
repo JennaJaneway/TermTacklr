@@ -1,20 +1,140 @@
+using TermTacklr.Data;
+using TermTacklr.Models;
 namespace TermTacklr.Views;
 
+
+[QueryProperty(nameof(AssessmentId), "assessmentId")]
 public partial class AssessmentPage : ContentPage
 {
-    public AssessmentPage()
+    private readonly DatabaseService _databaseService;
+    private List<Course> courses = new();
+    private int _assessmentId;
+
+    public string AssessmentId
+    {
+        set
+        {
+            _assessmentId = int.Parse(value);
+        }
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        await LoadCourses();
+
+        if (_assessmentId != 0)
+        {
+            await LoadAssessment();
+        }
+    }
+
+    private async Task LoadCourses()
+    {
+        courses = await _databaseService.GetCoursesAsync();
+
+        CoursePicker.ItemsSource = courses;
+    }
+
+    private async Task LoadAssessment()
+    {
+        var assessment = await _databaseService.GetAssessmentAsync(_assessmentId);
+
+        if (assessment == null)
+            return;
+
+        AssessmentNameEntry.Text = assessment.AssessmentName;
+        AssessmentTypePicker.SelectedItem = assessment.AssessmentType;
+        StartDatePicker.Date = assessment.StartDate;
+        EndDatePicker.Date = assessment.EndDate;
+        NotesEditor.Text = assessment.Notes;
+
+        var selectedCourse = courses.FirstOrDefault(c => c.Id == assessment.CourseId);
+
+        if (selectedCourse != null)
+        {
+            CoursePicker.SelectedItem = selectedCourse;
+        }
+    }
+
+    public AssessmentPage(DatabaseService databaseService)
     {
         InitializeComponent();
+        _databaseService = databaseService;
     }
 
     private async void SaveButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Save", "Assessment save functionality will be added later.", "OK");
+        if (CoursePicker.SelectedItem is not Course selectedCourse)
+        {
+            await DisplayAlert("Missing Course", "Please select a course.", "OK");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(AssessmentNameEntry.Text))
+        {
+            await DisplayAlert("Missing Information", "Please enter an assessment name.", "OK");
+            return;
+        }
+
+        if (AssessmentTypePicker.SelectedItem == null)
+        {
+            await DisplayAlert("Missing Information", "Please select an assessment type.", "OK");
+            return;
+        }
+
+        if (EndDatePicker.Date < StartDatePicker.Date)
+        {
+            await DisplayAlert("Invalid Dates", "The end date cannot be before the start date.", "OK");
+            return;
+        }
+
+        Assessment assessment = new Assessment
+        {
+            Id = _assessmentId,
+            CourseId = selectedCourse.Id,
+            AssessmentName = AssessmentNameEntry.Text.Trim(),
+            AssessmentType = AssessmentTypePicker.SelectedItem.ToString(),
+            StartDate = StartDatePicker.Date,
+            EndDate = EndDatePicker.Date,
+            Notes = NotesEditor.Text
+        };
+
+        await _databaseService.SaveAssessmentAsync(assessment);
+
+        await DisplayAlert("Saved", "Assessment saved successfully.", "OK");
+
+        await Shell.Current.GoToAsync("..");
     }
 
     private async void DeleteButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Delete", "Assessment delete functionality will be added later.", "OK");
+        if (_assessmentId == 0)
+        {
+            await DisplayAlert("Delete Assessment", "This assessment has not been saved yet.", "OK");
+            return;
+        }
+
+        bool confirm = await DisplayAlert(
+            "Delete Assessment",
+            "Are you sure you want to delete this assessment?",
+            "Yes",
+            "No");
+
+        if (!confirm)
+            return;
+
+        var assessment = await _databaseService.GetAssessmentAsync(_assessmentId);
+
+        if (assessment != null)
+        {
+            await _databaseService.DeleteAssessmentAsync(assessment);
+        }
+
+        await DisplayAlert("Deleted", "Assessment deleted successfully.", "OK");
+
+        await Shell.Current.GoToAsync("..");
     }
 
     private async void CancelButton_Clicked(object sender, EventArgs e)
