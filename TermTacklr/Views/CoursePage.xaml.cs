@@ -1,5 +1,6 @@
 using TermTacklr.Data;
 using TermTacklr.Models;
+using Microsoft.Maui.ApplicationModel.DataTransfer;
 
 namespace TermTacklr.Views;
 
@@ -176,6 +177,21 @@ public partial class CoursePage : ContentPage
         }
 
         await Shell.Current.GoToAsync("..");
+    }
+
+    private async void ShareNotesButton_Clicked(object sender, EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(NotesEditor.Text))
+        {
+            await DisplayAlert("No Notes", "There are no notes to share.", "OK");
+            return;
+        }
+
+        await Share.Default.RequestAsync(new ShareTextRequest
+        {
+            Title = "Course Notes",
+            Text = NotesEditor.Text
+        });
     }
 
     private async void CancelButton_Clicked(object sender, EventArgs e)

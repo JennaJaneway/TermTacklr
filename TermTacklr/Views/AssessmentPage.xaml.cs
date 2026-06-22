@@ -1,7 +1,8 @@
+using Microsoft.Maui.ApplicationModel.DataTransfer;
 using TermTacklr.Data;
 using TermTacklr.Models;
-namespace TermTacklr.Views;
 
+namespace TermTacklr.Views;
 
 [QueryProperty(nameof(AssessmentId), "assessmentId")]
 public partial class AssessmentPage : ContentPage
@@ -63,6 +64,7 @@ public partial class AssessmentPage : ContentPage
         InitializeComponent();
         _databaseService = databaseService;
     }
+
 
     private async void SaveButton_Clicked(object sender, EventArgs e)
     {
@@ -135,6 +137,21 @@ public partial class AssessmentPage : ContentPage
         await DisplayAlert("Deleted", "Assessment deleted successfully.", "OK");
 
         await Shell.Current.GoToAsync("..");
+    }
+
+    private async void ShareNotesButton_Clicked(object sender, EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(NotesEditor.Text))
+        {
+            await DisplayAlert("No Notes", "There are no notes to share.", "OK");
+            return;
+        }
+
+        await Share.Default.RequestAsync(new ShareTextRequest
+        {
+            Title = "Assessment Notes",
+            Text = NotesEditor.Text
+        });
     }
 
     private async void CancelButton_Clicked(object sender, EventArgs e)

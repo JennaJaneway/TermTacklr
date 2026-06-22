@@ -59,42 +59,59 @@
 
             <!-- Course Notifications -->
             <Label Text="Course Notifications"
-           FontAttributes="Bold" />
+            FontAttributes="Bold" />
 
             <HorizontalStackLayout Spacing="10">
                 <CheckBox x:Name="StartNotificationCheckBox" />
                 <Label Text="Notify me on the course start date"
-           VerticalOptions="Center" />
+                VerticalOptions="Center" />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Spacing="10">
                 <CheckBox x:Name="EndNotificationCheckBox" />
                 <Label Text="Notify me on the course end date"
-           VerticalOptions="Center" />
+                VerticalOptions="Center" />
             </HorizontalStackLayout>
 
             <!-- Notes -->
-            <Label Text="Notes" />
-            <Editor x:Name="NotesEditor"
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label
+                Text="Notes"
+                FontAttributes="Bold" />
+
+                <ImageButton
+                    Grid.Column="1"
+                    Source="share.png"
+                    BackgroundColor="Transparent"
+                    Clicked="ShareNotesButton_Clicked"
+                    HeightRequest="24"
+                    WidthRequest="24" />
+
+            </Grid>
+
+            <Editor
+                x:Name="NotesEditor"
+                Placeholder="Tackl notes here"
                 AutoSize="TextChanges"
-                Placeholder="Tackl notes here" />
+                HeightRequest="120" />
 
             <HorizontalStackLayout Spacing="15"
-                       HorizontalOptions="Center">
+                HorizontalOptions="Center">
 
                 <Button Text="[Cancel]"
-        HorizontalOptions="Center"
-        BackgroundColor="Transparent"
-        TextColor="Black"
-        Clicked="CancelButton_Clicked" />
+                HorizontalOptions="Center"
+                BackgroundColor="Transparent"
+                TextColor="Black"
+                Clicked="CancelButton_Clicked" />
 
                 <Button Text="🗑"
-            WidthRequest="60"
-            Clicked="DeleteButton_Clicked" />
+                WidthRequest="60"
+                Clicked="DeleteButton_Clicked" />
 
-            <Button Text="Save"
-            WidthRequest="100"
-            Clicked="SaveButton_Clicked" />
+                <Button Text="Save"
+                WidthRequest="100"
+                Clicked="SaveButton_Clicked" />
 
             </HorizontalStackLayout>
 

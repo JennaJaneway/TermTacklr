@@ -58,10 +58,27 @@
             </HorizontalStackLayout>
 
             <!-- Notes -->
-            <Label Text="Notes" />
-            <Editor x:Name="NotesEditor"
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label
+                Text="Notes"
+                FontAttributes="Bold" />
+
+                <ImageButton
+                    Grid.Column="1"
+                    Source="share.png"
+                    BackgroundColor="Transparent"
+                    Clicked="ShareNotesButton_Clicked"
+                    HeightRequest="24"
+                    WidthRequest="24" />
+
+            </Grid>
+
+            <Editor
+                x:Name="NotesEditor"
+                Placeholder="Tackl notes here"
                 AutoSize="TextChanges"
-                Placeholder="Tackl notes here" />
+                HeightRequest="120" />
 
             <!-- Action Buttons -->
             <HorizontalStackLayout Spacing="15"
