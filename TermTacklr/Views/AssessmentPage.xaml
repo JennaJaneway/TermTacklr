@@ -23,7 +23,7 @@
             <Label Text="Start Date" />
             <DatePicker x:Name="StartDatePicker" />
 
-            <Label Text="End Date" />
+            <Label Text="End/Due Date" />
             <DatePicker x:Name="EndDatePicker" />
 
             <Label Text="Assessment Type" />
@@ -54,7 +54,7 @@
 
             <HorizontalStackLayout Spacing="10">
                 <CheckBox x:Name="EndNotificationCheckBox" />
-                <Label Text="Notify me on the assessment end date"
+                <Label Text="Notify me on the assessment end/due date"
            VerticalOptions="Center" />
             </HorizontalStackLayout>
 
