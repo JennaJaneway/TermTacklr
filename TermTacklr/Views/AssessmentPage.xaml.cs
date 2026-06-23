@@ -1,6 +1,7 @@
 using Microsoft.Maui.ApplicationModel.DataTransfer;
 using TermTacklr.Data;
 using TermTacklr.Models;
+using TermTacklr.Services;
 
 namespace TermTacklr.Views;
 
@@ -47,6 +48,8 @@ public partial class AssessmentPage : ContentPage
 
         AssessmentNameEntry.Text = assessment.AssessmentName;
         AssessmentTypePicker.SelectedItem = assessment.AssessmentType;
+        StartNotificationCheckBox.IsChecked = assessment.StartNotificationEnabled;
+        EndNotificationCheckBox.IsChecked = assessment.EndNotificationEnabled;
         StartDatePicker.Date = assessment.StartDate;
         EndDatePicker.Date = assessment.EndDate;
 
@@ -123,10 +126,34 @@ public partial class AssessmentPage : ContentPage
             AssessmentName = AssessmentNameEntry.Text.Trim(),
             AssessmentType = AssessmentTypePicker.SelectedItem.ToString(),
             StartDate = StartDatePicker.Date,
-            EndDate = EndDatePicker.Date
+            EndDate = EndDatePicker.Date,
+            StartNotificationEnabled = StartNotificationCheckBox.IsChecked,
+            EndNotificationEnabled = EndNotificationCheckBox.IsChecked
         };
 
         await _databaseService.SaveAssessmentAsync(assessment);
+
+        if (assessment.StartNotificationEnabled)
+        {
+            await NotificationService.RequestPermission();
+
+            NotificationService.ScheduleCourseNotification(
+                assessment.Id * 10 + 3,
+                "Assessment Starting",
+                $"{assessment.AssessmentName} starts today.",
+                assessment.StartDate.Date.AddHours(8));
+        }
+
+        if (assessment.EndNotificationEnabled)
+        {
+            await NotificationService.RequestPermission();
+
+            NotificationService.ScheduleCourseNotification(
+                assessment.Id * 10 + 4,
+                "Assessment Ending",
+                $"{assessment.AssessmentName} ends today.",
+                assessment.EndDate.Date.AddHours(8));
+        }
 
         await DisplayAlert("Saved", "Assessment saved successfully.", "OK");
 

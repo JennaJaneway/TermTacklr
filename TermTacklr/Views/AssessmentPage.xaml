@@ -26,6 +26,7 @@
             <Label Text="End Date" />
             <DatePicker x:Name="EndDatePicker" />
 
+            <Label Text="Assessment Type" />
             <!-- Assessment type Picker -->
             <Picker x:Name="AssessmentTypePicker" Title="Assessment Type">
                 <Picker.Items>
