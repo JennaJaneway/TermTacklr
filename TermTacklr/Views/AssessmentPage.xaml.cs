@@ -91,6 +91,31 @@ public partial class AssessmentPage : ContentPage
             return;
         }
 
+        // Assessment limits ONLY when creating a new assessment
+        if (_assessmentId == 0)
+        {
+            var existingAssessments = await _databaseService.GetAssessmentsByCourseAsync(selectedCourse.Id);
+            string selectedType = AssessmentTypePicker.SelectedItem.ToString() ?? string.Empty;
+
+            if (existingAssessments.Count >= 2)
+            {
+                await DisplayAlert(
+                    "Assessment Limit Reached",
+                    "Each course can only have two assessments: one Objective Assessment and one Performance Assessment.",
+                    "OK");
+                return;
+            }
+
+            if (existingAssessments.Any(a => a.AssessmentType == selectedType))
+            {
+                await DisplayAlert(
+                    "Duplicate Assessment Type",
+                    $"This course already has a {selectedType}. Each course can only have one Objective Assessment and one Performance Assessment.",
+                    "OK");
+                return;
+            }
+        }
+
         Assessment assessment = new Assessment
         {
             Id = _assessmentId,
