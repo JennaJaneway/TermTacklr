@@ -1,5 +1,6 @@
 using TermTacklr.Data;
 using TermTacklr.Views;
+using TermTacklr.Services;
 
 namespace TermTacklr.Views;
 
@@ -11,6 +12,8 @@ public partial class Dashboard : ContentPage
     {
         InitializeComponent();
         _databaseService = databaseService;
+
+        _ = NotificationService.RequestPermission();
     }
 
     protected override async void OnAppearing()

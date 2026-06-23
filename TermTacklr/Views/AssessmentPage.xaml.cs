@@ -49,7 +49,6 @@ public partial class AssessmentPage : ContentPage
         AssessmentTypePicker.SelectedItem = assessment.AssessmentType;
         StartDatePicker.Date = assessment.StartDate;
         EndDatePicker.Date = assessment.EndDate;
-        NotesEditor.Text = assessment.Notes;
 
         var selectedCourse = courses.FirstOrDefault(c => c.Id == assessment.CourseId);
 
@@ -99,8 +98,7 @@ public partial class AssessmentPage : ContentPage
             AssessmentName = AssessmentNameEntry.Text.Trim(),
             AssessmentType = AssessmentTypePicker.SelectedItem.ToString(),
             StartDate = StartDatePicker.Date,
-            EndDate = EndDatePicker.Date,
-            Notes = NotesEditor.Text
+            EndDate = EndDatePicker.Date
         };
 
         await _databaseService.SaveAssessmentAsync(assessment);
@@ -137,21 +135,6 @@ public partial class AssessmentPage : ContentPage
         await DisplayAlert("Deleted", "Assessment deleted successfully.", "OK");
 
         await Shell.Current.GoToAsync("..");
-    }
-
-    private async void ShareNotesButton_Clicked(object sender, EventArgs e)
-    {
-        if (string.IsNullOrWhiteSpace(NotesEditor.Text))
-        {
-            await DisplayAlert("No Notes", "There are no notes to share.", "OK");
-            return;
-        }
-
-        await Share.Default.RequestAsync(new ShareTextRequest
-        {
-            Title = "Assessment Notes",
-            Text = NotesEditor.Text
-        });
     }
 
     private async void CancelButton_Clicked(object sender, EventArgs e)

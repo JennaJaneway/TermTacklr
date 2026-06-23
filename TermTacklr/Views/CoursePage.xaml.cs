@@ -1,6 +1,7 @@
 using TermTacklr.Data;
 using TermTacklr.Models;
 using Microsoft.Maui.ApplicationModel.DataTransfer;
+using TermTacklr.Services;
 
 namespace TermTacklr.Views;
 
@@ -94,19 +95,19 @@ public partial class CoursePage : ContentPage
 
         if (string.IsNullOrWhiteSpace(InstructorNameEntry.Text))
         {
-            await DisplayAlert("Missing Information", "Please enter the instructor name.", "OK");
+            await DisplayAlert("Missing Information", "Please enter the instructor's name.", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(InstructorPhoneEntry.Text))
         {
-            await DisplayAlert("Missing Information", "Please enter the instructor phone number.", "OK");
+            await DisplayAlert("Missing Information", "Please enter the instructor's phone number.", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(InstructorEmailEntry.Text))
         {
-            await DisplayAlert("Missing Information", "Please enter the instructor email.", "OK");
+            await DisplayAlert("Missing Information", "Please enter the instructor's email address.", "OK");
             return;
         }
 
@@ -136,6 +137,7 @@ public partial class CoursePage : ContentPage
 
         Course course = new Course
         {
+
             Id = _courseId,
             TermId = selectedTerm.Id,
             CourseTitle = CourseTitleEntry.Text,
@@ -152,6 +154,28 @@ public partial class CoursePage : ContentPage
         };
 
         await _databaseService.SaveCourseAsync(course);
+
+        if (course.StartNotificationEnabled)
+        {
+            await NotificationService.RequestPermission();
+
+            NotificationService.ScheduleCourseNotification(
+                course.Id * 10 + 1,
+                "Course Starting",
+                $"{course.CourseTitle} starts today.",
+                course.StartDate.Date.AddHours(8));
+        }
+
+        if (course.EndNotificationEnabled)
+        {
+            await NotificationService.RequestPermission();
+
+            NotificationService.ScheduleCourseNotification(
+                course.Id * 10 + 2,
+                "Course Ending",
+                $"{course.CourseTitle} ends today.",
+                course.EndDate.Date.AddHours(8));
+        }
 
         await DisplayAlert("Saved", "Course saved successfully.", "OK");
 

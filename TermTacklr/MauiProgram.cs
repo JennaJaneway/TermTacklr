@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using TermTacklr.Data;
 using TermTacklr.Views;
+using Plugin.LocalNotification;
 
 namespace TermTacklr
 {
@@ -12,6 +13,7 @@ namespace TermTacklr
 
             builder
                 .UseMauiApp<App>()
+                .UseLocalNotification()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

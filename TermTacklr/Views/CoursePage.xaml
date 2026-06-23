@@ -76,17 +76,24 @@
             <!-- Notes -->
             <Grid ColumnDefinitions="*,Auto">
 
+                <Image
+                Source="share.png"
+                HeightRequest="50"
+                WidthRequest="50" />
+
                 <Label
                 Text="Notes"
                 FontAttributes="Bold" />
 
                 <ImageButton
-                    Grid.Column="1"
-                    Source="share.png"
-                    BackgroundColor="Transparent"
-                    Clicked="ShareNotesButton_Clicked"
-                    HeightRequest="24"
-                    WidthRequest="24" />
+                Grid.Column="1"
+                Source="share.png"
+                BackgroundColor="LightGray"
+                Clicked="ShareNotesButton_Clicked"
+                HeightRequest="50"
+                WidthRequest="50"
+                Padding="8"
+                HorizontalOptions="End" />
 
             </Grid>
 
@@ -102,14 +109,15 @@
                 <Button Text="[Cancel]"
                 HorizontalOptions="Center"
                 BackgroundColor="Transparent"
-                TextColor="Black"
+                TextColor="Gray"
                 Clicked="CancelButton_Clicked" />
 
                 <Button Text="🗑"
                 WidthRequest="60"
+                BackgroundColor="Transparent"
                 Clicked="DeleteButton_Clicked" />
 
-                <Button Text="Save"
+                <Button Text="SAVE"
                 WidthRequest="100"
                 Clicked="SaveButton_Clicked" />
 
