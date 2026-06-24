@@ -13,6 +13,7 @@ namespace TermTacklr.Data
             _database.CreateTableAsync<Term>().Wait();
             _database.CreateTableAsync<Course>().Wait();
             _database.CreateTableAsync<Assessment>().Wait();
+            SeedSampleData();
         }
 
         public Task<Course> GetCourseAsync(int id)
@@ -105,6 +106,64 @@ namespace TermTacklr.Data
         public Task<int> DeleteAssessmentAsync(Assessment assessment)
         {
             return _database.DeleteAsync(assessment);
+        }
+
+        // Required method to seed sample data for testing purposes
+        private void SeedSampleData()
+        {
+            int termCount = _database.Table<Term>().CountAsync().Result;
+
+            if (termCount > 0)
+            {
+                return;
+            }
+
+            var term = new Term
+            {
+                TermTitle = "Sample Term 1",
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddMonths(6)
+            };
+
+            _database.InsertAsync(term).Wait();
+
+            var course = new Course
+            {
+                TermId = term.Id,
+                CourseTitle = "Sample Geometry Course",
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddMonths(1),
+                DueDate = DateTime.Today.AddMonths(1),
+                Status = "Active",
+                InstructorName = "Anika Patel",
+                InstructorPhone = "555-123-4567",
+                InstructorEmail = "anika.patel@strimeuniversity.edu",
+                Notes = "Sample course notes."
+            };
+
+            _database.InsertAsync(course).Wait();
+
+            var objectiveAssessment = new Assessment
+            {
+                CourseId = course.Id,
+                AssessmentName = "Sample Objective Assessment",
+                AssessmentType = "Objective Assessment",
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(14)
+            };
+
+            _database.InsertAsync(objectiveAssessment).Wait();
+
+            var performanceAssessment = new Assessment
+            {
+                CourseId = course.Id,
+                AssessmentName = "Sample Performance Assessment",
+                AssessmentType = "Performance Assessment",
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(21)
+            };
+
+            _database.InsertAsync(performanceAssessment).Wait();
         }
 
     }

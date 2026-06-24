@@ -124,7 +124,7 @@ public partial class AssessmentPage : ContentPage
             Id = _assessmentId,
             CourseId = selectedCourse.Id,
             AssessmentName = AssessmentNameEntry.Text.Trim(),
-            AssessmentType = AssessmentTypePicker.SelectedItem.ToString(),
+            AssessmentType = AssessmentTypePicker.SelectedItem?.ToString() ?? string.Empty,
             StartDate = StartDatePicker.Date,
             EndDate = EndDatePicker.Date,
             StartNotificationEnabled = StartNotificationCheckBox.IsChecked,
