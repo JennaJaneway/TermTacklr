@@ -85,16 +85,6 @@
                 Text="Notes"
                 FontAttributes="Bold" />
 
-                <ImageButton
-                Grid.Column="1"
-                Source="share.png"
-                BackgroundColor="LightGray"
-                Clicked="ShareNotesButton_Clicked"
-                HeightRequest="50"
-                WidthRequest="50"
-                Padding="8"
-                HorizontalOptions="End" />
-
             </Grid>
 
             <Editor
