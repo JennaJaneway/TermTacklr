@@ -32,19 +32,19 @@ This project was developed as part of my B.S. Software Engineering program at We
 
 ### Dashboard
 
-![Dashboard](Screenshots/dashboard.jpg)
+![Dashboard](screenshots/dashboard.jpg)
 
 ### Add/Edit Course
 
-![Course Page](Screenshots/course-page.jpg)
+![Course Page](screenshots/course-page.jpg)
 
 ### Add/Edit Assessment
 
-![Assessment Page](Screenshots/assessment-page.jpg)
+![Assessment Page](screenshots/assessment-page.jpg)
 
 ### Term Management
 
-![Term Page](Screenshots/term-page.jpg)
+![Term Page](screenshots/term-page.jpg)
 
 ## Author
 
